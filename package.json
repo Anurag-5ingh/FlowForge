@@ -1,0 +1,31 @@
+{
+  "name": "flowforge",
+  "version": "1.0.0",
+  "description": "FlowForge - A modern workflow management system with React frontend and Spring Boot microservices",
+  "private": true,
+  "scripts": {
+    "install-all": "cd frontend && npm install",
+    "dev": "concurrently --kill-others-on-fail --prefix-colors \"cyan,magenta,green,blue\" --prefix \"[{name}]\" --names \"auth,project,notification,frontend\" \"cd backend/auth-service && mvn spring-boot:run\" \"cd backend/project-service && mvn spring-boot:run\" \"cd backend/notification-service && mvn spring-boot:run\" \"wait-on http://localhost:9001 http://localhost:9002 http://localhost:9003 && cd frontend && cross-env BROWSER=none npm start\"",
+    "start": "npm run dev",
+    "build": "cd frontend && npm run build",
+    "build-backend": "concurrently \"cd backend/auth-service && mvn clean package -DskipTests\" \"cd backend/project-service && mvn clean package -DskipTests\" \"cd backend/notification-service && mvn clean package -DskipTests\"",
+    "test": "cd frontend && npm test",
+    "test-backend": "concurrently \"cd backend/auth-service && mvn test\" \"cd backend/project-service && mvn test\" \"cd backend/notification-service && mvn test\""
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "wait-on": "^7.2.0",
+    "cross-env": "^7.0.3"
+  },
+  "keywords": [
+    "workflow",
+    "management",
+    "react",
+    "spring-boot",
+    "microservices",
+    "typescript",
+    "material-ui"
+  ],
+  "author": "Your Name",
+  "license": "MIT"
+}

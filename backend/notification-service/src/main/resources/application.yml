@@ -1,0 +1,28 @@
+server:
+  port: 9003
+
+spring:
+  application:
+    name: notification-service
+  datasource:
+    url: jdbc:sqlite:./data/notification-service.db
+    driver-class-name: org.sqlite.JDBC
+  kafka:
+    bootstrap-servers: kafka:9092
+    consumer:
+      group-id: notification-group
+      auto-offset-reset: earliest
+  jpa:
+    database-platform: org.hibernate.community.dialect.SQLiteDialect
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.community.dialect.SQLiteDialect
+        temp:
+          use_jdbc_metadata_defaults: false
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://discovery-server:8761/eureka
